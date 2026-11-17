@@ -122,6 +122,7 @@
   /* Projets */
   .shot { display: block; }
   .tools { color: var(--slate); font-size: .95rem; margin: 8px 0 16px; }
+  .case + .case { margin-top: 40px; }
   .case { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 36px; }
   .case-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; margin-bottom: 32px; }
   .case-head h3 { font-size: 1.6rem; }
@@ -343,6 +344,72 @@
       </ol>
     </article>
 
+    <article class="case">
+      <div class="case-head">
+        <div>
+          <h3>Permis délivrés à la Ville de Québec, 2020 à 2026</h3>
+          <p class="tools">SQL, Python (pandas), Excel, Power BI, Claude (skill et serveur MCP), n8n</p>
+          <p>Combien de permis la Ville délivre-t-elle, quand et où ? J'ai construit une chaîne complète : nettoyage en SQL, analyse en Python, contrôle dans Excel, tableau de bord Power BI, puis un rapport hebdomadaire rédigé par Claude et mis à jour automatiquement chaque lundi avec n8n.</p>
+          <div class="case-actions">
+            <a class="btn primary" href="https://github.com/zomloa/permis-quebec">Voir le projet sur GitHub</a>
+          </div>
+        </div>
+        <dl class="stats">
+          <div><dt>69 309</dt><dd>permis analysés après le retrait de 2 303 doublons sur 71 612 lignes brutes</dd></div>
+          <div><dt>+80 %</dt><dd>de permis délivrés entre 2020 (6 896) et 2025 (12 387), avec un sommet chaque printemps et été</dd></div>
+          <div><dt>0 écart</dt><dd>entre SQL, Python, Excel et Power BI : les mêmes totaux dans les quatre outils</dd></div>
+        </dl>
+      </div>
+
+      <ul class="gallery" aria-label="Captures du projet des permis">
+        <li><button class="thumb" type="button" data-src="assets/permis_tableau_de_bord.png" data-title="Tableau de bord" aria-label="Agrandir : Tableau de bord">
+          <span class="frame"><img src="assets/permis_tableau_de_bord.png" alt="Tableau de bord Power BI des permis délivrés : évolution mensuelle, arrondissements et types de permis" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+          <span class="cap">Tableau de bord<span>Power BI, tendance et moyenne mobile</span></span>
+        </button></li>
+        <li><button class="thumb" type="button" data-src="assets/permis_saisonnalite.png" data-title="Saisonnalité" aria-label="Agrandir : Saisonnalité">
+          <span class="frame"><img src="assets/permis_saisonnalite.png" alt="Graphique du nombre moyen de permis par mois de l'année, de 2020 à 2025" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+          <span class="cap">Saisonnalité<span>Mai, juin et juillet en tête</span></span>
+        </button></li>
+        <li><button class="thumb" type="button" data-src="assets/permis_workflow_n8n.png" data-title="Automatisation" aria-label="Agrandir : Automatisation">
+          <span class="frame"><img src="assets/permis_workflow_n8n.png" alt="Workflow n8n : déclencheur hebdomadaire, exécution du pipeline Python et écriture d'un journal" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+          <span class="cap">Automatisation<span>Workflow n8n chaque lundi à 7 h</span></span>
+        </button></li>
+      </ul>
+
+      <h3 class="method-title">Une chaîne de données automatisée, avec l'IA sous contrôle</h3>
+      <p class="method-lead">Le pipeline télécharge les données ouvertes, reconstruit la base et exporte les indicateurs sans intervention. Claude n'accède à la base qu'en lecture seule.</p>
+      <ol class="method">
+        <li>
+          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
+          <h4>Nettoyer</h4>
+          <p class="tool">SQL (SQLite)</p>
+          <p>Doublons retirés, dates et textes normalisés, puis indicateurs avec fonctions de fenêtre (LAG).</p>
+          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>M'a aidé à comprendre les écarts de comptage avant de corriger.</span></p>
+        </li>
+        <li>
+          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
+          <h4>Analyser et visualiser</h4>
+          <p class="tool">Python, Power BI, DAX</p>
+          <p>Graphiques de tendance et de saisonnalité, tableau de bord avec variation mensuelle et moyenne mobile.</p>
+          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>A proposé des titres qui donnent la conclusion du graphique.</span></p>
+        </li>
+        <li>
+          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
+          <h4>Rédiger le rapport</h4>
+          <p class="tool">Claude, skill, serveur MCP</p>
+          <p>Un skill impose un rapport en six sections ; un serveur MCP en lecture seule donne accès à la base.</p>
+          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>Règles strictes : aucun chiffre inventé, aucune adresse, chaque version vérifiée en SQL.</span></p>
+        </li>
+        <li>
+          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+          <h4>Automatiser</h4>
+          <p class="tool">n8n, Python</p>
+          <p>Chaque lundi à 7 h, n8n relance le pipeline et écrit un journal d'exécution.</p>
+          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>L'IA accélère le travail ; la vérification reste la mienne.</span></p>
+        </li>
+      </ol>
+    </article>
+
     <aside class="civic">
       <div>
         <h3>Emplois proches Québec</h3>
@@ -464,7 +531,7 @@
       </article>
       <article class="skill">
         <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span><h3>Bases de données et outils</h3></div>
-        <ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>HeidiSQL</li><li>Bitvise SSH</li><li>Jupyter</li><li>Git et GitHub</li></ul>
+        <ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>HeidiSQL</li><li>Bitvise SSH</li><li>Jupyter</li><li>Git et GitHub</li><li>n8n</li></ul>
       </article>
       <article class="skill">
         <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Analyse</h3></div>
@@ -472,7 +539,7 @@
       </article>
       <article class="skill">
         <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span><h3>Intelligence artificielle</h3></div>
-        <ul class="chips"><li>Claude</li><li>Exploration des données</li><li>Code Python et SQL</li><li>Automatisation</li><li>Rédaction de rapports</li><li>Vérification des résultats</li></ul>
+        <ul class="chips"><li>Claude</li><li>Claude Skills</li><li>Serveur MCP</li><li>Exploration des données</li><li>Code Python et SQL</li><li>Automatisation</li><li>Rédaction de rapports</li><li>Vérification des résultats</li></ul>
       </article>
       <article class="skill">
         <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span><h3>Langue et certifications</h3></div>
