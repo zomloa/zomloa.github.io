@@ -212,6 +212,10 @@
   .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .chips li { font-size: .92rem; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
   .skill p { margin: 0; color: var(--slate); font-size: .95rem; }
+  .service { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: center; }
+  .service-img img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule); }
+  .service p { margin-bottom: 14px; }
+  .service .actions { margin-top: 16px; }
 
   /* Contact */
   .contact { margin: 40px 0 0; padding: 64px 56px; border-radius: 20px; background: #0e2a52; color: #e9f0fa; }
@@ -227,7 +231,7 @@
     .hero, .case-head, .cv { grid-template-columns: 1fr; gap: 36px; }
     .gallery { grid-template-columns: 1fr; }
     .method { grid-template-columns: 1fr; }
-    .grid, .skills { grid-template-columns: 1fr; }
+    .grid, .skills, .service { grid-template-columns: 1fr; }
     .cv { gap: 48px; }
     .civic { grid-template-columns: 1fr; }
     .nav { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; }
@@ -261,6 +265,7 @@
         <li><a href="#projets">Projets</a></li>
         <li><a href="#parcours">Parcours</a></li>
         <li><a href="#competences">Compétences</a></li>
+        <li><a href="#services">Services</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a class="btn sm primary" href="assets/CV_David_Mvondo_Medjo.pdf" download><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Mon CV</a>
@@ -596,6 +601,19 @@
         <ul class="chips"><li>Français</li><li>Service à la clientèle</li><li>Travail sous pression</li><li>Méthodes agiles (en cours)</li><li>Claude 101 (Anthropic)</li><li>Claude Cowork (Anthropic)</li><li>Équivalence MIFI</li></ul>
       </article>
     </div>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <article class="skill service">
+      <div class="service-img"><img src="assets/mini/service_excel.webp" width="720" height="378" loading="lazy" decoding="async" alt="Exemple avant et après : un fichier Excel désordonné, puis le même fichier propre, sans doublons et avec des dates uniformisées"></div>
+      <div>
+        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></span><h3>Nettoyage et mise en forme de fichiers Excel</h3></div>
+        <p>Votre fichier est plein de doublons, de dates mal écrites ou difficile à lire ? Je le remets au propre : doublons et lignes vides retirés, données uniformisées, erreurs de saisie corrigées, tableau clair facile à trier et à filtrer. En option : un tableau croisé dynamique de synthèse.</p>
+        <ul class="chips"><li>Livré en 2 jours</li><li>Données confidentielles</li><li>Commande sécurisée sur ComeUp</li></ul>
+        <div class="actions"><a class="btn primary" href="https://comeup.com/fr/service/569573/nettoyer-organiser-et-mettre-en-forme-votre-fichier-excel">Voir le service sur ComeUp</a></div>
+      </div>
+    </article>
   </section>
 
   <section id="contact" class="contact">
