@@ -5,15 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>David Mvondo Medjo, analyste de données junior à Québec</title>
 <meta name="description" content="Portfolio de David Mvondo Medjo, analyste de données junior à Québec : projets en Python, SQL et Power BI, et usage efficace de l'IA Claude.">
+<link rel="canonical" href="https://zomloa.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<meta name="author" content="David Mvondo Medjo">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zomloa.github.io/">
 <meta property="og:title" content="David Mvondo Medjo, analyste de données junior à Québec">
-<meta property="og:description" content="Python, SQL et Power BI, avec l'IA à chaque étape de l'analyse. Projet phare : 1,7 million d'accidents de la route analysés dans la Capitale-Nationale.">
+<meta property="og:description" content="Python, SQL et Power BI, avec l'IA à chaque étape de l'analyse. Projets sur les données ouvertes de Québec : permis de la Ville (pipeline automatisé) et 1,7 million d'accidents de la route.">
 <meta property="og:image" content="https://zomloa.github.io/assets/apercu.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portfolio de David Mvondo Medjo, analyste de données junior à Québec">
 <meta property="og:locale" content="fr_CA">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "David Mvondo Medjo", "jobTitle": "Analyste de données junior", "url": "https://zomloa.github.io/", "image": "https://zomloa.github.io/assets/david.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Québec", "addressRegion": "QC", "addressCountry": "CA"}, "knowsAbout": ["Analyse de données", "Python", "SQL", "Power BI", "Intelligence artificielle", "Claude", "n8n"], "knowsLanguage": "fr", "sameAs": ["https://www.linkedin.com/in/david-mvondo-medjo-403713239/", "https://github.com/zomloa"]}</script>
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,6 +69,12 @@
   h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 28px; }
   h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
   p { margin: 0 0 1em; }
+
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--blue); color: #fff; padding: 10px 16px;
+          border-radius: 6px; font-weight: 700; text-decoration: none; }
+  .skip:focus { top: 12px; }
+  main:focus { outline: none; }
+  section[id], main { scroll-margin-top: 76px; }
 
   /* Navigation */
   .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent);
@@ -216,11 +229,21 @@
     .grid, .skills { grid-template-columns: 1fr; }
     .cv { gap: 48px; }
     .civic { grid-template-columns: 1fr; }
-    .nav ul { display: none; }
+    .nav { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; }
+    .nav .right { display: contents; }
+    .nav ul { order: 3; width: 100%; gap: 18px; overflow-x: auto; padding-bottom: 2px; }
+    .nav ul a { font-size: .95rem; white-space: nowrap; }
     .hero { padding-top: 24px; }
     .case { padding: 22px; }
     .contact { padding: 40px 24px; border-radius: 14px; }
     section { padding: 60px 0; }
+  }
+  @media print {
+    .topbar, .skip, .lightbox, .actions, .case-actions, .zoom { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    .case, .skill, .finding, .contact { box-shadow: none; break-inside: avoid; }
+    .contact { background: #fff; color: #000; border: 1px solid #999; }
+    .contact h2, .contact p { color: #000; }
   }
   @media (min-width: 640px) and (max-width: 900px) {
     .skills, .method { grid-template-columns: 1fr 1fr; }
@@ -228,6 +251,7 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <div class="topbar" id="topbar"><div class="wrap">
   <nav class="nav">
     <a class="who" href="#">David Mvondo Medjo</a>
@@ -242,12 +266,12 @@
     </div>
   </nav>
 </div></div>
-<div class="wrap">
+<main class="wrap" id="contenu" tabindex="-1">
 
   <header class="hero">
     <div>
       <div class="id">
-        <img class="portrait" src="assets/david.jpg" alt="Photo de David Mvondo Medjo" width="92" height="92">
+        <img class="portrait" src="assets/david.webp" fetchpriority="high" alt="Photo de David Mvondo Medjo" width="92" height="92">
         <span class="status">Disponible à Québec</span>
       </div>
       <h1>David Mvondo Medjo</h1>
@@ -296,16 +320,16 @@
       </div>
 
       <ul class="gallery" aria-label="Captures du projet des permis">
-        <li><button class="thumb" type="button" data-src="assets/permis_tableau_de_bord.png" data-title="Tableau de bord" aria-label="Agrandir : Tableau de bord">
-          <span class="frame"><img src="assets/permis_tableau_de_bord.png" alt="Tableau de bord Power BI des permis délivrés : évolution mensuelle, arrondissements et types de permis" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/permis_tableau_de_bord.webp" data-title="Tableau de bord" aria-label="Agrandir : Tableau de bord">
+          <span class="frame"><img src="assets/mini/permis_tableau_de_bord.webp" width="720" height="406" decoding="async" alt="Tableau de bord Power BI des permis délivrés : évolution mensuelle, arrondissements et types de permis" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Tableau de bord<span>Power BI, tendance et moyenne mobile</span></span>
         </button></li>
-        <li><button class="thumb" type="button" data-src="assets/permis_saisonnalite.png" data-title="Saisonnalité" aria-label="Agrandir : Saisonnalité">
-          <span class="frame"><img src="assets/permis_saisonnalite.png" alt="Graphique du nombre moyen de permis par mois de l'année, de 2020 à 2025" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/permis_saisonnalite.webp" data-title="Saisonnalité" aria-label="Agrandir : Saisonnalité">
+          <span class="frame"><img src="assets/mini/permis_saisonnalite.webp" width="720" height="360" decoding="async" alt="Graphique du nombre moyen de permis par mois de l'année, de 2020 à 2025" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Saisonnalité<span>Mai, juin et juillet en tête</span></span>
         </button></li>
-        <li><button class="thumb" type="button" data-src="assets/permis_workflow_n8n.png" data-title="Automatisation" aria-label="Agrandir : Automatisation">
-          <span class="frame"><img src="assets/permis_workflow_n8n.png" alt="Workflow n8n : déclencheur hebdomadaire, exécution du pipeline Python et écriture d'un journal" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/permis_workflow_n8n.webp" data-title="Automatisation" aria-label="Agrandir : Automatisation">
+          <span class="frame"><img src="assets/mini/permis_workflow_n8n.webp" width="720" height="358" decoding="async" alt="Workflow n8n : déclencheur hebdomadaire, exécution du pipeline Python et écriture d'un journal" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Automatisation<span>Workflow n8n chaque lundi à 7 h</span></span>
         </button></li>
       </ul>
@@ -362,16 +386,16 @@
       </div>
 
       <ul class="gallery" aria-label="Pages du tableau de bord Power BI">
-        <li><button class="thumb" type="button" data-src="assets/accidents_tableau_de_bord.png" data-title="Vue d'ensemble" aria-label="Agrandir : Vue d'ensemble">
-          <span class="frame"><img src="assets/accidents_tableau_de_bord.png" alt="Page Vue d'ensemble du tableau de bord : nombre d'accidents par année et part des accidents graves" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/accidents_tableau_de_bord.webp" data-title="Vue d'ensemble" aria-label="Agrandir : Vue d'ensemble">
+          <span class="frame"><img src="assets/mini/accidents_tableau_de_bord.webp" width="720" height="399" decoding="async" alt="Page Vue d'ensemble du tableau de bord : nombre d'accidents par année et part des accidents graves" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Vue d'ensemble<span>Évolution et comparaison avec le Québec</span></span>
         </button></li>
-        <li><button class="thumb" type="button" data-src="assets/accidents_conditions.png" data-title="Conditions à risque" aria-label="Agrandir : Conditions à risque">
-          <span class="frame"><img src="assets/accidents_conditions.png" alt="Page Conditions à risque : part des accidents graves selon l'état de la chaussée et la tranche horaire" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/accidents_conditions.webp" data-title="Conditions à risque" aria-label="Agrandir : Conditions à risque">
+          <span class="frame"><img src="assets/mini/accidents_conditions.webp" width="720" height="399" decoding="async" alt="Page Conditions à risque : part des accidents graves selon l'état de la chaussée et la tranche horaire" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Conditions à risque<span>État de la chaussée et heure</span></span>
         </button></li>
-        <li><button class="thumb" type="button" data-src="assets/accidents_usagers.png" data-title="Usagers vulnérables" aria-label="Agrandir : Usagers vulnérables">
-          <span class="frame"><img src="assets/accidents_usagers.png" alt="Page Usagers vulnérables : accidents impliquant des piétons et des vélos" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
+        <li><button class="thumb" type="button" data-src="assets/accidents_usagers.webp" data-title="Usagers vulnérables" aria-label="Agrandir : Usagers vulnérables">
+          <span class="frame"><img src="assets/mini/accidents_usagers.webp" width="720" height="399" decoding="async" alt="Page Usagers vulnérables : accidents impliquant des piétons et des vélos" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
           <span class="cap">Usagers vulnérables<span>Piétons et cyclistes</span></span>
         </button></li>
       </ul>
@@ -584,9 +608,9 @@
     </div>
   </section>
 
-</div>
+</main>
 <footer>
-  <div class="wrap">David Mvondo Medjo, Québec. Projets et code disponibles sur GitHub.</div>
+  <div class="wrap">© 2026 David Mvondo Medjo, Québec. Projets et code disponibles sur <a href="https://github.com/zomloa">GitHub</a>.</div>
 </footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image agrandie">
   <div class="bar-top"><strong id="lightbox-title"></strong><button type="button" id="lightbox-close">Fermer</button></div>
@@ -608,6 +632,9 @@
         box.showModal();
       });
     });
+    var last = null;
+    document.querySelectorAll('.thumb').forEach(function (t) { t.addEventListener('click', function () { last = t; }, true); });
+    box.addEventListener('close', function () { img.removeAttribute('src'); if (last) last.focus(); });
     document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
   })();
