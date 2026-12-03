@@ -8,8 +8,8 @@
 <link rel="canonical" href="https://zomloa.github.io/">
 <meta name="google-site-verification" content="OWr8ergdlX_NWezpw5BNSRLGrdEKnaWUOff1iAyG0XI">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f4f6f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121820" media="(prefers-color-scheme: dark)">
 <meta name="author" content="David Mvondo Medjo">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zomloa.github.io/">
@@ -26,542 +26,367 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4f6f8;
-    --surface: #ffffff;
-    --ink: #172231;
-    --slate: #566374;
-    --rule: #d6dce3;
-    --blue: #0b4da2;
-    --blue-soft: #e3ecf8;
-    --amber: #d99a00;
-    --display: "Bricolage Grotesque", "Segoe UI", sans-serif;
-    --body: "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+    --paper: #ffffff;
+    --ink: #1a2230;
+    --muted: #5a6472;
+    --rule: #dde2e8;
+    --tint: #f3f5f8;
+    --blue: #0a4c9a;
+    --amber: #c27f00;
+    --measure: 40rem;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --paper: #0f1620;
-      --surface: #16202c;
-      --ink: #e6ebf1;
-      --slate: #9aa7b6;
-      --rule: #2a3544;
-      --blue: #78a9f0;
-      --blue-soft: #1b2b42;
+      --paper: #121820;
+      --ink: #e4e9ef;
+      --muted: #9ba6b4;
+      --rule: #2b3541;
+      --tint: #19212b;
+      --blue: #7fb0f2;
       --amber: #f0b429;
     }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 1.0625rem/1.65 var(--body);
-  }
-  a { color: var(--blue); text-underline-offset: 3px; }
-  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 400 1.0625rem/1.6 "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+         font-variant-numeric: tabular-nums; }
+  a { color: var(--blue); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
   img { max-width: 100%; display: block; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-  h1, h2, h3 { font-family: var(--display); color: var(--ink); margin: 0; }
-  h2 { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 28px; }
-  h3 { font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
   p { margin: 0 0 1em; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.2; font-weight: 700; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
-  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--blue); color: #fff; padding: 10px 16px;
-          border-radius: 6px; font-weight: 700; text-decoration: none; }
+  .skip { position: absolute; left: 12px; top: -60px; z-index: 50; background: var(--ink); color: var(--paper);
+          padding: 10px 16px; text-decoration: none; font-weight: 700; }
   .skip:focus { top: 12px; }
   main:focus { outline: none; }
-  section[id], main { scroll-margin-top: 76px; }
+  section[id] { scroll-margin-top: 1rem; }
 
-  /* Navigation */
-  .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent);
-            backdrop-filter: saturate(1.4) blur(10px); -webkit-backdrop-filter: saturate(1.4) blur(10px);
-            border-bottom: 1px solid transparent; transition: border-color .2s; }
-  .topbar.scrolled { border-bottom-color: var(--rule); }
-  .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px; }
-  .nav .right { display: flex; align-items: center; gap: 26px; }
-  .btn.sm { padding: 7px 14px; font-size: .9rem; }
-  .btn .ico { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; }
-  .nav .who { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--ink); }
-  .nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
-  .nav ul a { color: var(--slate); text-decoration: none; font-size: .98rem; }
-  .nav ul a:hover { color: var(--ink); }
+  /* En-tête */
+  .nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem;
+         padding: 1.25rem 0; border-bottom: 1px solid var(--rule); }
+  .nav .who { font-weight: 700; color: var(--ink); text-decoration: none; }
+  .nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .nav ul a { color: var(--muted); text-decoration: none; }
+  .nav ul a:hover { color: var(--ink); text-decoration: underline; }
 
-  /* Hero */
-  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: end; padding: 56px 0 72px; }
-  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.025em; margin-bottom: 22px; }
-  .hero .role { font-family: var(--display); font-weight: 500; font-size: 1.35rem; color: var(--slate); margin-bottom: 18px; }
-  .hero .intro { max-width: 38em; margin-bottom: 14px; }
-  .hero .actions { margin-top: 26px; }
-  .hero .id { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
-  .hero .portrait { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; display: block;
-                    border: 3px solid var(--surface); box-shadow: 0 0 0 2px var(--blue); }
-  .status { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700; color: var(--ink);
-            background: var(--surface); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 14px 6px 12px; }
-  .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 4px rgba(31,157,85,.18); }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn {
-    display: inline-block; padding: 11px 20px; border-radius: 6px; font-weight: 700;
-    font-size: .98rem; text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink);
-  }
-  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1620; } }
-
-  /* La donnée mise en avant */
-  .finding { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-left: 5px solid var(--amber);
-             border-radius: 12px; padding: 26px 28px; box-shadow: 0 18px 40px -28px rgba(11,40,80,.45); }
-  .finding .kicker { font-size: .9rem; font-weight: 700; color: var(--amber); margin: 0 0 10px; }
-  .finding .claim { font-family: var(--display); font-weight: 500; font-size: 1.45rem; line-height: 1.3; margin-bottom: 22px; }
-  .bar { margin-bottom: 14px; }
-  .bar .label { display: flex; justify-content: space-between; font-size: .95rem; color: var(--slate); margin-bottom: 4px; }
-  .bar .label strong { color: var(--ink); font-family: var(--display); font-size: 1.15rem; }
-  .bar .track { height: 14px; background: var(--rule); border-radius: 2px; overflow: hidden; }
-  .bar .fill { height: 100%; background: var(--amber); transform-origin: left; animation: grow 1.1s cubic-bezier(.2,.7,.2,1) .3s both; }
-  .bar.base .fill { background: var(--slate); }
+  /* Ouverture : le résultat d'abord */
+  .hero { padding: 4rem 0 4.5rem; }
+  .id { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; }
+  .id img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+  .id h1 { font-size: 1.25rem; }
+  .id p { margin: 0; color: var(--muted); }
+  .lead { font-size: clamp(1.75rem, 4.2vw, 3rem); line-height: 1.12; letter-spacing: -0.015em; font-weight: 700;
+          max-width: 22ch; margin: 0 0 2rem; }
+  .lead .n { color: var(--amber); }
+  .lead .n.base { color: var(--muted); }
+  .chart { max-width: var(--measure); margin: 0 0 .75rem; }
+  .row { display: grid; grid-template-columns: 11rem 1fr 4.5rem; gap: 1rem; align-items: center; margin-bottom: .5rem; }
+  .row .track { height: 10px; }
+  .row .fill { height: 100%; background: var(--amber); transform-origin: left; animation: grow 1s cubic-bezier(.2,.7,.2,1) .25s both; }
+  .row.base .fill { background: var(--muted); }
+  .row .v { text-align: right; white-space: nowrap; font-weight: 700; }
   @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @media (prefers-reduced-motion: reduce) { .bar .fill { animation: none; } }
-  .finding .source { font-size: .88rem; color: var(--slate); margin: 16px 0 0; }
+  @media (prefers-reduced-motion: reduce) { .row .fill { animation: none; } }
+  .source { font-size: .9rem; color: var(--muted); max-width: var(--measure); margin-bottom: 2.5rem; }
+  .intro { max-width: var(--measure); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none;
+         padding: .6rem 1.1rem; border-radius: 4px; }
+  @media (prefers-color-scheme: dark) { .btn { color: #0d1620; } }
 
-  section { padding: 80px 0; }
-  section > h2 { position: relative; padding-top: 18px; }
-  section > h2::before { content: ""; position: absolute; top: 0; left: 0; width: 44px; height: 4px; border-radius: 2px; background: var(--amber); }
-  .band { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); }
-  .band .skill, .band .method li, .case .method li { background: var(--paper); }
-  .band .node { background: var(--surface); }
+  /* Sections */
+  section { padding: 4rem 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.75rem; letter-spacing: -0.01em; margin-bottom: 2.5rem; }
 
   /* Projets */
-  .shot { display: block; }
-  .tools { color: var(--slate); font-size: .95rem; margin: 8px 0 16px; }
-  .case + .case { margin-top: 40px; }
-  .case { background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; padding: 36px; }
-  .case-head { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: start; margin-bottom: 32px; }
-  .case-head h3 { font-size: 1.6rem; }
-  .case-head p { max-width: 36em; }
-  .stats { display: grid; gap: 0; margin: 0; }
-  .stats div { padding: 12px 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 5.2em 1fr; gap: 14px; align-items: baseline; }
-  .stats div:last-child { border-bottom: 1px solid var(--rule); }
-  .stats dt { font-family: var(--display); font-weight: 700; font-size: 1.45rem; color: var(--blue); }
-  .stats dd { margin: 0; font-size: .98rem; }
-  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .case + .case { margin-top: 5rem; }
+  .case h3 { font-size: 1.5rem; max-width: 30ch; margin-bottom: .5rem; }
+  .case .tools { color: var(--muted); margin-bottom: 1.25rem; }
+  .case .q { max-width: var(--measure); }
+  .facts { max-width: var(--measure); padding-left: 1.2em; margin: 0 0 1.25rem; }
+  .facts li { margin-bottom: .35rem; }
+  .facts li::marker { color: var(--muted); }
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; list-style: none; margin: 2rem 0; padding: 0; }
   .thumb { all: unset; cursor: zoom-in; display: block; width: 100%; }
-  .thumb .frame { display: block; position: relative; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; aspect-ratio: 16 / 9; }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
-  .thumb .zoom { display: grid; position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px; border-radius: 50%;
-                 background: var(--ink); color: var(--paper); display: grid; place-items: center; opacity: .85; }
-  .thumb .zoom .ico { width: 17px; height: 17px; }
-  .thumb .cap { display: block; margin-top: 8px; font-weight: 700; font-size: .98rem; }
-  .thumb .cap span { display: block; font-weight: 400; color: var(--slate); font-size: .92rem; }
+  .thumb .frame { display: block; border: 1px solid var(--rule); overflow: hidden; background: #fff; aspect-ratio: 16 / 9; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: opacity .15s; }
+  .thumb:hover img { opacity: .85; }
+  .thumb .cap { display: block; margin-top: .5rem; font-size: .95rem; }
+  .thumb .cap b { display: block; }
+  .thumb .cap span { color: var(--muted); }
   .thumb:focus-visible .frame { outline: 3px solid var(--amber); outline-offset: 3px; }
-  .case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; }
 
-  .method-title { font-size: 1.25rem; margin: 48px 0 6px; }
-  .method-lead { color: var(--slate); margin-bottom: 22px; max-width: 46em; }
-  .method { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-  .method li { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; position: relative; counter-increment: step; }
-  .method li::after { content: counter(step); position: absolute; top: 16px; right: 18px; font-family: var(--display);
-                      font-weight: 700; font-size: 1.6rem; color: var(--rule); }
-  .method .tile { margin-bottom: 14px; }
-  .method h4 { font-family: var(--display); font-size: 1.1rem; margin: 0 0 2px; }
-  .method .tool { color: var(--blue); font-weight: 700; font-size: .9rem; margin: 0 0 8px; }
-  .method p { font-size: .96rem; margin: 0 0 10px; }
-  .method .ai { font-size: .92rem; color: var(--slate); border-top: 1px dashed var(--rule); padding-top: 10px; margin: 0; display: flex; gap: 8px; }
-  .method .ai .ico { width: 16px; height: 16px; color: var(--amber); flex: none; margin-top: 3px; }
+  .method-title { font-size: 1.15rem; margin: 0 0 .4rem; }
+  .method-lead { color: var(--muted); max-width: var(--measure); }
+  table.method { width: 100%; border-collapse: collapse; font-size: .97rem; margin-top: 1rem; }
+  .method th, .method td { text-align: left; vertical-align: top; padding: .75rem 1rem .75rem 0; border-bottom: 1px solid var(--rule); }
+  .method thead th { font-size: .9rem; color: var(--muted); font-weight: 700; border-bottom: 2px solid var(--ink); }
+  .method tbody th { width: 13rem; }
+  .method tbody th small { display: block; font-weight: 400; color: var(--muted); font-size: .9rem; }
+  .method td.ai { color: var(--muted); width: 34%; }
+  .github { margin-top: 1.5rem; }
 
-  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); }
-  .lightbox::backdrop { background: rgba(10, 16, 24, .82); }
-  .lightbox img { border-radius: 8px; background: #fff; max-height: 82vh; width: auto; margin: 0 auto; }
-  .lightbox .bar-top { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 10px; gap: 16px; }
-  .lightbox button { font: 700 .95rem var(--body); background: #fff; color: #172231; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
-
-  .civic { margin-top: 56px; background: var(--blue-soft); border-radius: 8px; padding: 28px 32px; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
-  .civic p { margin: 6px 0 0; max-width: 46em; }
+  .civic { margin-top: 5rem; padding: 1.5rem 1.75rem; background: var(--tint); max-width: 48rem; }
+  .civic h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+  .civic p { margin: 0; }
 
   /* Parcours */
-  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
-  .cv-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
-  .cv-head .tile { width: 44px; height: 44px; }
-  .cv-head h3 { font-size: 1.35rem; }
-  .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
-  .timeline::before { content: ""; position: absolute; left: 19px; top: 8px; bottom: 8px; width: 2px; background: var(--rule); }
-  .step { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 18px; padding-bottom: 30px; }
-  .step:last-child { padding-bottom: 0; }
-  .node { width: 40px; height: 40px; border-radius: 50%; background: var(--surface); border: 2px solid var(--blue);
-          color: var(--blue); display: grid; place-items: center; position: relative; z-index: 1; }
-  .node .ico { width: 19px; height: 19px; }
-  .step.key .node { background: var(--blue); color: var(--surface); }
-  .when { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--blue); background: var(--blue-soft);
-          padding: 2px 10px; border-radius: 999px; margin-bottom: 6px; }
-  .step h4 { font-family: var(--display); font-size: 1.12rem; line-height: 1.3; margin: 0 0 2px; }
-  .step .where { color: var(--slate); font-size: .95rem; margin: 0 0 8px; }
-  .step ul { margin: 0; padding-left: 1.1em; font-size: .98rem; }
-  .step li { margin-bottom: 4px; }
-  .step li::marker { color: var(--blue); }
-  .step p { font-size: .98rem; margin: 0; }
+  .cv { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 4rem; }
+  .cv h3 { font-size: 1.15rem; margin-bottom: 1.25rem; }
+  .entries { list-style: none; margin: 0; padding: 0; }
+  .entries > li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--rule); }
+  .entries .when { color: var(--muted); font-size: .92rem; padding-top: .1rem; }
+  .entries h4 { font-size: 1.05rem; }
+  .entries .where { color: var(--muted); margin: .1rem 0 .4rem; font-size: .95rem; }
+  .entries ul { margin: .25rem 0 0; padding-left: 1.1em; font-size: .97rem; }
+  .entries ul li { margin-bottom: .25rem; }
+  .entries p { margin: 0; font-size: .97rem; }
 
   /* Compétences */
-  .tile { width: 48px; height: 48px; border-radius: 10px; background: var(--blue-soft); color: var(--blue);
-          display: grid; place-items: center; flex: none; }
-  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .skill { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; }
-  .skill .top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-  .skill h3 { font-size: 1.12rem; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
-  .chips li { font-size: .92rem; padding: 4px 11px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); }
-  .skill p { margin: 0; color: var(--slate); font-size: .95rem; }
+  .skills { margin: 0; max-width: 52rem; }
+  .skills div { display: grid; grid-template-columns: 13rem 1fr; gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--rule); }
+  .skills dt { font-weight: 700; }
+  .skills dd { margin: 0; }
 
   /* Contact */
-  .contact { margin: 40px 0 0; padding: 64px 56px; border-radius: 20px; background: #0e2a52; color: #e9f0fa; }
-  .contact h2 { color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.5rem); line-height: 1.15; max-width: 16em; margin-bottom: 16px; padding-top: 0; }
-  .contact h2::before { display: none; }
-  .contact p { max-width: 38em; color: #c6d4e8; }
-  .contact .btn { border-color: #8fb2e6; color: #fff; }
-  .contact .btn.primary { background: var(--amber); border-color: var(--amber); color: #1a1405; }
-  .contact .btn:focus-visible { outline-color: #fff; }
-  footer { padding: 28px 0 44px; color: var(--slate); font-size: .92rem; }
+  .contact h2 { margin-bottom: 1rem; }
+  .contact p { max-width: var(--measure); }
+  .mail { font-size: clamp(1.4rem, 3.4vw, 2.1rem); font-weight: 700; display: inline-block; margin: .5rem 0 1.25rem; word-break: break-word; }
+  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--rule); }
 
-  @media (max-width: 900px) {
-    .hero, .case-head, .cv { grid-template-columns: 1fr; gap: 36px; }
-    .gallery { grid-template-columns: 1fr; }
-    .method { grid-template-columns: 1fr; }
-    .grid, .skills { grid-template-columns: 1fr; }
-    .cv { gap: 48px; }
-    .civic { grid-template-columns: 1fr; }
-    .nav { flex-wrap: wrap; row-gap: 8px; padding: 10px 0; }
-    .nav .right { display: contents; }
-    .nav ul { order: 3; width: 100%; gap: 18px; overflow-x: auto; padding-bottom: 2px; }
-    .nav ul a { font-size: .95rem; white-space: nowrap; }
-    .hero { padding-top: 24px; }
-    .case { padding: 22px; }
-    .contact { padding: 40px 24px; border-radius: 14px; }
-    section { padding: 60px 0; }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: min(1200px, 94vw); }
+  .lightbox::backdrop { background: rgba(10, 16, 24, .85); }
+  .lightbox img { background: #fff; max-height: 82vh; width: auto; margin: 0 auto; }
+  .lightbox .bar-top { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 10px; gap: 16px; }
+  .lightbox button { font: 700 .95rem inherit; font-family: inherit; background: #fff; color: #1a2230; border: 0; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+
+  @media (max-width: 860px) {
+    .gallery, .cv { grid-template-columns: 1fr; }
+    .hero { padding: 2.5rem 0 3rem; }
+    .row { grid-template-columns: 1fr 4.5rem; }
+    .row .name { grid-column: 1 / -1; margin-bottom: -.4rem; }
+    .entries > li, .skills div { grid-template-columns: 1fr; gap: .25rem; }
+    table.method, .method tbody, .method tr, .method th, .method td { display: block; width: auto !important; }
+    .method thead { display: none; }
+    .method tr { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    .method th, .method td { border: 0; padding: .15rem 0; }
+    .method td.ai::before { content: "Apport de Claude : "; font-weight: 700; color: var(--ink); }
+    section { padding: 3rem 0; }
   }
   @media print {
-    .topbar, .skip, .lightbox, .actions, .case-actions, .zoom { display: none !important; }
+    .skip, .lightbox, .links, .github, nav ul { display: none !important; }
     body { background: #fff; color: #000; font-size: 11pt; }
-    .case, .skill, .finding, .contact { box-shadow: none; break-inside: avoid; }
-    .contact { background: #fff; color: #000; border: 1px solid #999; }
-    .contact h2, .contact p { color: #000; }
-  }
-  @media (min-width: 640px) and (max-width: 900px) {
-    .skills, .method { grid-template-columns: 1fr 1fr; }
+    .case, .civic { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="topbar" id="topbar"><div class="wrap">
-  <nav class="nav">
+<div class="wrap">
+  <nav class="nav" aria-label="Navigation principale">
     <a class="who" href="#">David Mvondo Medjo</a>
-    <div class="right">
-      <ul>
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#competences">Compétences</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <a class="btn sm primary" href="assets/CV_David_Mvondo_Medjo.pdf" download><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Mon CV</a>
-    </div>
+    <ul>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/CV_David_Mvondo_Medjo.pdf" download>CV (PDF)</a></li>
+    </ul>
   </nav>
-</div></div>
+</div>
 <main class="wrap" id="contenu" tabindex="-1">
 
   <header class="hero">
-    <div>
-      <div class="id">
-        <img class="portrait" src="assets/david.webp" fetchpriority="high" alt="Photo de David Mvondo Medjo" width="92" height="92">
-        <span class="status">Disponible à Québec</span>
-      </div>
-      <h1>David Mvondo Medjo</h1>
-      <p class="role">Analyste de données junior en reconversion, qui intègre l’IA à chaque étape de l’analyse</p>
-      <p class="intro">Je transforme des données brutes en constats clairs avec Python, SQL et Power BI, en m'appuyant sur l'IA pour aller plus vite sans rien céder sur la rigueur. Dix ans à gérer les notes de 1 800 étudiants dans une université m'ont donné un réflexe : vérifier chaque chiffre avant de le présenter.</p>
-      <div class="actions">
-        <a class="btn primary" href="#projets">Voir mes projets</a>
-        <a class="btn" href="assets/CV_David_Mvondo_Medjo.pdf" download>Télécharger mon CV</a>
-        <a class="btn" href="https://www.linkedin.com/in/david-mvondo-medjo-403713239/">LinkedIn</a>
+    <div class="id">
+      <img src="assets/david.webp" fetchpriority="high" alt="Photo de David Mvondo Medjo" width="64" height="64">
+      <div>
+        <h1>David Mvondo Medjo</h1>
+        <p>Analyste de données junior à Québec, en reconversion vers les données et l'IA</p>
       </div>
     </div>
 
-    <figure class="finding" aria-label="Exemple de résultat d'analyse">
-      <p class="kicker">Résultat clé de mon analyse</p>
-      <p class="claim">Dans la Capitale-Nationale, les accidents de la route sont moins souvent graves que dans le reste du Québec, 11 années sur 12.</p>
-      <div class="bar">
-        <div class="label"><span>Capitale-Nationale</span><strong>0,95 %</strong></div>
-        <div class="track"><div class="fill" style="width:83.3%"></div></div>
-      </div>
-      <div class="bar base">
-        <div class="label"><span>Reste du Québec</span><strong>1,14 %</strong></div>
-        <div class="track"><div class="fill" style="width:100%"></div></div>
-      </div>
-      <figcaption class="source">Part des accidents mortels ou graves, 2011 à 2022. Tiré de mon analyse de 1,7 million de rapports d'accident de la SAAQ.</figcaption>
+    <p class="lead">Dans la Capitale-Nationale, <span class="n">0,95&nbsp;%</span> des accidents de la route sont graves, contre <span class="n base">1,14&nbsp;%</span> dans le reste du Québec.</p>
+    <figure class="chart" aria-label="Part des accidents mortels ou graves, 2011 à 2022">
+      <div class="row"><span class="name">Capitale-Nationale</span><div class="track"><div class="fill" style="width:83.3%"></div></div><span class="v">0,95&nbsp;%</span></div>
+      <div class="row base"><span class="name">Reste du Québec</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="v">1,14&nbsp;%</span></div>
     </figure>
+    <p class="source">Part des accidents mortels ou graves, 2011 à 2022 : plus faible dans la région 11 années sur 12. Tiré de mon analyse de 1,7 million de rapports d'accident de la SAAQ, présentée plus bas.</p>
+
+    <p class="intro">J'analyse des données publiques avec Python, SQL et Power BI, et j'utilise Claude pour aller plus vite. Avant ma reconversion, j'ai passé dix ans à saisir et contrôler les notes de 1&nbsp;800 étudiants dans une université au Cameroun. J'en garde une habitude : je recalcule chaque chiffre avant de le présenter.</p>
+    <div class="links">
+      <a class="btn" href="#projets">Voir les projets</a>
+      <a href="assets/CV_David_Mvondo_Medjo.pdf" download>Télécharger le CV</a>
+      <a href="https://www.linkedin.com/in/david-mvondo-medjo-403713239/">LinkedIn</a>
+      <a href="https://github.com/zomloa">GitHub</a>
+    </div>
   </header>
 
   <section id="projets">
     <h2>Projets</h2>
 
     <article class="case">
-      <div class="case-head">
-        <div>
-          <h3>Permis délivrés à la Ville de Québec, 2020 à 2026</h3>
-          <p class="tools">SQL, Python (pandas), Excel, Power BI, Claude (skill et serveur MCP), n8n</p>
-          <p>Combien de permis la Ville délivre-t-elle, quand et où ? J'ai construit une chaîne complète : nettoyage en SQL, analyse en Python, contrôle dans Excel, tableau de bord Power BI, puis un rapport hebdomadaire rédigé par Claude et mis à jour automatiquement chaque lundi avec n8n.</p>
-          <div class="case-actions">
-            <a class="btn primary" href="https://github.com/zomloa/permis-quebec">Voir le projet sur GitHub</a>
-          </div>
-        </div>
-        <dl class="stats">
-          <div><dt>69 309</dt><dd>permis analysés après le retrait de 2 303 doublons sur 71 612 lignes brutes</dd></div>
-          <div><dt>+80 %</dt><dd>de permis délivrés entre 2020 (6 896) et 2025 (12 387), avec un sommet chaque printemps et été</dd></div>
-          <div><dt>0 écart</dt><dd>entre SQL, Python, Excel et Power BI : les mêmes totaux dans les quatre outils</dd></div>
-        </dl>
-      </div>
-
-      <ul class="gallery" aria-label="Captures du projet des permis">
-        <li><button class="thumb" type="button" data-src="assets/permis_tableau_de_bord.webp" data-title="Tableau de bord" aria-label="Agrandir : Tableau de bord">
-          <span class="frame"><img src="assets/mini/permis_tableau_de_bord.webp" width="720" height="406" decoding="async" alt="Tableau de bord Power BI des permis délivrés : évolution mensuelle, arrondissements et types de permis" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Tableau de bord<span>Power BI, tendance et moyenne mobile</span></span>
-        </button></li>
-        <li><button class="thumb" type="button" data-src="assets/permis_saisonnalite.webp" data-title="Saisonnalité" aria-label="Agrandir : Saisonnalité">
-          <span class="frame"><img src="assets/mini/permis_saisonnalite.webp" width="720" height="360" decoding="async" alt="Graphique du nombre moyen de permis par mois de l'année, de 2020 à 2025" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Saisonnalité<span>Mai, juin et juillet en tête</span></span>
-        </button></li>
-        <li><button class="thumb" type="button" data-src="assets/permis_workflow_n8n.webp" data-title="Automatisation" aria-label="Agrandir : Automatisation">
-          <span class="frame"><img src="assets/mini/permis_workflow_n8n.webp" width="720" height="358" decoding="async" alt="Workflow n8n : déclencheur hebdomadaire, exécution du pipeline Python et écriture d'un journal" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Automatisation<span>Workflow n8n chaque lundi à 7 h</span></span>
-        </button></li>
+      <h3>Accidents de la route dans la Capitale-Nationale, 2011 à 2022</h3>
+      <p class="tools">Python (pandas), SQL, Power BI, données ouvertes de la SAAQ</p>
+      <p class="q">Quand, dans quelles conditions et pour qui les accidents sont-ils les plus graves ? J'ai réuni et nettoyé 12 années de rapports, répondu à cinq questions d'affaires en SQL, puis construit un tableau de bord de trois pages.</p>
+      <ul class="facts">
+        <li>Un piéton est impliqué dans <strong>22&nbsp;%</strong> des accidents graves, alors qu'il ne l'est que dans <strong>1,3&nbsp;%</strong> de l'ensemble des accidents.</li>
+        <li>Sur chaussée enneigée, <strong>0,37&nbsp;%</strong> des accidents sont graves, contre <strong>1,24&nbsp;%</strong> sur chaussée sèche.</li>
       </ul>
-
-      <h3 class="method-title">Une chaîne de données automatisée, avec l'IA sous contrôle</h3>
-      <p class="method-lead">Le pipeline télécharge les données ouvertes, reconstruit la base et exporte les indicateurs sans intervention. Claude n'accède à la base qu'en lecture seule.</p>
-      <ol class="method">
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
-          <h4>Nettoyer</h4>
-          <p class="tool">SQL (SQLite)</p>
-          <p>Doublons retirés, dates et textes normalisés, puis indicateurs avec fonctions de fenêtre (LAG).</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>M'a aidé à comprendre les écarts de comptage avant de corriger.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
-          <h4>Analyser et visualiser</h4>
-          <p class="tool">Python, Power BI, DAX</p>
-          <p>Graphiques de tendance et de saisonnalité, tableau de bord avec variation mensuelle et moyenne mobile.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>A proposé des titres qui donnent la conclusion du graphique.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></span>
-          <h4>Rédiger le rapport</h4>
-          <p class="tool">Claude, skill, serveur MCP</p>
-          <p>Un skill impose un rapport en six sections ; un serveur MCP en lecture seule donne accès à la base.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>Règles strictes : aucun chiffre inventé, aucune adresse, chaque version vérifiée en SQL.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-          <h4>Automatiser</h4>
-          <p class="tool">n8n, Python</p>
-          <p>Chaque lundi à 7 h, n8n relance le pipeline et écrit un journal d'exécution.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>L'IA accélère le travail ; la vérification reste la mienne.</span></p>
-        </li>
-      </ol>
-    </article>
-
-    <article class="case">
-      <div class="case-head">
-        <div>
-          <h3>Accidents de la route dans la Capitale-Nationale, 2011 à 2022</h3>
-          <p class="tools">Python (pandas), SQL, Power BI, données ouvertes de la SAAQ</p>
-          <p>Quand, dans quelles conditions et pour qui les accidents sont-ils les plus graves ? J'ai réuni et nettoyé 12 années de rapports, répondu à cinq questions d'affaires en SQL, puis construit un tableau de bord de trois pages.</p>
-          <div class="case-actions">
-            <a class="btn primary" href="https://github.com/zomloa/accidents-capitale-nationale">Voir le projet sur GitHub</a>
-          </div>
-        </div>
-        <dl class="stats">
-          <div><dt>0,95 %</dt><dd>d'accidents graves dans la région, contre 1,14 % dans le reste du Québec</dd></div>
-          <div><dt>22 %</dt><dd>des accidents graves impliquent un piéton, pour 1,3 % de l'ensemble des accidents</dd></div>
-          <div><dt>0,37 %</dt><dd>d'accidents graves sur chaussée enneigée, contre 1,24 % sur chaussée sèche</dd></div>
-        </dl>
-      </div>
 
       <ul class="gallery" aria-label="Pages du tableau de bord Power BI">
         <li><button class="thumb" type="button" data-src="assets/accidents_tableau_de_bord.webp" data-title="Vue d'ensemble" aria-label="Agrandir : Vue d'ensemble">
-          <span class="frame"><img src="assets/mini/accidents_tableau_de_bord.webp" width="720" height="399" decoding="async" alt="Page Vue d'ensemble du tableau de bord : nombre d'accidents par année et part des accidents graves" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Vue d'ensemble<span>Évolution et comparaison avec le Québec</span></span>
+          <span class="frame"><img src="assets/mini/accidents_tableau_de_bord.webp" width="720" height="399" decoding="async" alt="Page Vue d'ensemble du tableau de bord : nombre d'accidents par année et part des accidents graves" loading="lazy"></span>
+          <span class="cap"><b>Vue d'ensemble</b><span>Évolution et comparaison avec le Québec</span></span>
         </button></li>
         <li><button class="thumb" type="button" data-src="assets/accidents_conditions.webp" data-title="Conditions à risque" aria-label="Agrandir : Conditions à risque">
-          <span class="frame"><img src="assets/mini/accidents_conditions.webp" width="720" height="399" decoding="async" alt="Page Conditions à risque : part des accidents graves selon l'état de la chaussée et la tranche horaire" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Conditions à risque<span>État de la chaussée et heure</span></span>
+          <span class="frame"><img src="assets/mini/accidents_conditions.webp" width="720" height="399" decoding="async" alt="Page Conditions à risque : part des accidents graves selon l'état de la chaussée et la tranche horaire" loading="lazy"></span>
+          <span class="cap"><b>Conditions à risque</b><span>État de la chaussée et heure</span></span>
         </button></li>
         <li><button class="thumb" type="button" data-src="assets/accidents_usagers.webp" data-title="Usagers vulnérables" aria-label="Agrandir : Usagers vulnérables">
-          <span class="frame"><img src="assets/mini/accidents_usagers.webp" width="720" height="399" decoding="async" alt="Page Usagers vulnérables : accidents impliquant des piétons et des vélos" loading="lazy"><span class="zoom"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></span></span>
-          <span class="cap">Usagers vulnérables<span>Piétons et cyclistes</span></span>
+          <span class="frame"><img src="assets/mini/accidents_usagers.webp" width="720" height="399" decoding="async" alt="Page Usagers vulnérables : accidents impliquant des piétons et des vélos" loading="lazy"></span>
+          <span class="cap"><b>Usagers vulnérables</b><span>Piétons et cyclistes</span></span>
         </button></li>
       </ul>
 
-      <h3 class="method-title">Ma démarche, et la place de l'IA</h3>
-      <p class="method-lead">J'ai écrit le code moi-même, étape par étape. Claude m'a servi d'assistant tout au long du projet, et chaque chiffre a été vérifié avant d'être publié.</p>
-      <ol class="method">
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
-          <h4>Préparer</h4>
-          <p class="tool">Python, pandas</p>
-          <p>12 fichiers réunis et 1,7 million de lignes nettoyées : en-têtes corrigés, codes traduits, anomalies documentées.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>A lu la documentation de la SAAQ avec moi et m'a aidé à repérer les pièges cachés dans les données.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
-          <h4>Interroger</h4>
-          <p class="tool">SQL</p>
-          <p>Une base SQLite et dix requêtes commentées pour répondre aux cinq questions d'affaires.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>A relu mes requêtes et m'a expliqué mes erreurs, comme un collègue expérimenté.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
-          <h4>Visualiser</h4>
-          <p class="tool">Power BI, DAX</p>
-          <p>Un tableau de bord de trois pages, des mesures DAX et un filtre par territoire.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>A proposé une mise en page plus lisible et des titres compréhensibles par un gestionnaire.</span></p>
-        </li>
-        <li>
-          <span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h4>Valider</h4>
-          <p class="tool">Python, SQL et Power BI</p>
-          <p>Chaque chiffre clé recalculé de façon indépendante dans les trois outils, avec des résultats identiques.</p>
-          <p class="ai"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg><span>L'IA accélère le travail ; la vérification reste la mienne.</span></p>
-        </li>
-      </ol>
+      <h4 class="method-title">Comment je l'ai fait</h4>
+      <p class="method-lead">J'ai écrit le code moi-même. Claude m'a servi d'assistant, et chaque chiffre publié a été vérifié.</p>
+      <table class="method">
+        <thead><tr><th scope="col">Étape</th><th scope="col">Ce que j'ai fait</th><th scope="col">Apport de Claude</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Préparer <small>Python, pandas</small></th><td>12 fichiers réunis, 1,7 million de lignes nettoyées : en-têtes corrigés, codes traduits, anomalies documentées.</td><td class="ai">A lu la documentation de la SAAQ avec moi pour repérer les pièges des données.</td></tr>
+          <tr><th scope="row">2. Interroger <small>SQL (SQLite)</small></th><td>Dix requêtes commentées pour répondre aux cinq questions d'affaires.</td><td class="ai">A relu mes requêtes et m'a expliqué mes erreurs.</td></tr>
+          <tr><th scope="row">3. Visualiser <small>Power BI, DAX</small></th><td>Tableau de bord de trois pages, mesures DAX, filtre par territoire.</td><td class="ai">A proposé une mise en page plus lisible et des titres clairs pour un gestionnaire.</td></tr>
+          <tr><th scope="row">4. Valider <small>Python, SQL, Power BI</small></th><td>Chaque chiffre clé recalculé séparément dans les trois outils, avec les mêmes résultats.</td><td class="ai">Aucun : cette étape est la mienne.</td></tr>
+        </tbody>
+      </table>
+      <p class="github"><a href="https://github.com/zomloa/accidents-capitale-nationale">Code et requêtes sur GitHub</a></p>
+    </article>
+
+    <article class="case">
+      <h3>Permis délivrés à la Ville de Québec, 2020 à 2026</h3>
+      <p class="tools">SQL, Python (pandas), Excel, Power BI, Claude (skill et serveur MCP), n8n</p>
+      <p class="q">Combien de permis la Ville délivre-t-elle, quand et où ? J'ai construit une chaîne complète : nettoyage en SQL, analyse en Python, contrôle dans Excel, tableau de bord Power BI, puis un rapport hebdomadaire rédigé par Claude et relancé chaque lundi par n8n.</p>
+      <ul class="facts">
+        <li><strong>69&nbsp;309</strong> permis analysés, après le retrait de 2&nbsp;303 doublons sur 71&nbsp;612 lignes brutes.</li>
+        <li><strong>+80&nbsp;%</strong> de permis entre 2020 (6&nbsp;896) et 2025 (12&nbsp;387), avec un sommet chaque printemps et été.</li>
+        <li>Les mêmes totaux dans SQL, Python, Excel et Power BI.</li>
+      </ul>
+
+      <ul class="gallery" aria-label="Captures du projet des permis">
+        <li><button class="thumb" type="button" data-src="assets/permis_tableau_de_bord.webp" data-title="Tableau de bord" aria-label="Agrandir : Tableau de bord">
+          <span class="frame"><img src="assets/mini/permis_tableau_de_bord.webp" width="720" height="406" decoding="async" alt="Tableau de bord Power BI des permis délivrés : évolution mensuelle, arrondissements et types de permis" loading="lazy"></span>
+          <span class="cap"><b>Tableau de bord</b><span>Power BI, tendance et moyenne mobile</span></span>
+        </button></li>
+        <li><button class="thumb" type="button" data-src="assets/permis_saisonnalite.webp" data-title="Saisonnalité" aria-label="Agrandir : Saisonnalité">
+          <span class="frame"><img src="assets/mini/permis_saisonnalite.webp" width="720" height="360" decoding="async" alt="Graphique du nombre moyen de permis par mois de l'année, de 2020 à 2025" loading="lazy"></span>
+          <span class="cap"><b>Saisonnalité</b><span>Mai, juin et juillet en tête</span></span>
+        </button></li>
+        <li><button class="thumb" type="button" data-src="assets/permis_workflow_n8n.webp" data-title="Automatisation" aria-label="Agrandir : Automatisation">
+          <span class="frame"><img src="assets/mini/permis_workflow_n8n.webp" width="720" height="358" decoding="async" alt="Workflow n8n : déclencheur hebdomadaire, exécution du pipeline Python et écriture d'un journal" loading="lazy"></span>
+          <span class="cap"><b>Automatisation</b><span>Workflow n8n chaque lundi à 7&nbsp;h</span></span>
+        </button></li>
+      </ul>
+
+      <h4 class="method-title">Comment je l'ai fait</h4>
+      <p class="method-lead">Le pipeline télécharge les données ouvertes, reconstruit la base et exporte les indicateurs sans intervention. Claude n'accède à la base qu'en lecture seule.</p>
+      <table class="method">
+        <thead><tr><th scope="col">Étape</th><th scope="col">Ce que j'ai fait</th><th scope="col">Apport de Claude</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Nettoyer <small>SQL (SQLite)</small></th><td>Doublons retirés, dates et textes normalisés, indicateurs avec fonctions de fenêtre (LAG).</td><td class="ai">M'a aidé à comprendre les écarts de comptage avant de corriger.</td></tr>
+          <tr><th scope="row">2. Analyser <small>Python, Power BI, DAX</small></th><td>Graphiques de tendance et de saisonnalité, variation mensuelle et moyenne mobile.</td><td class="ai">A proposé des titres de graphique qui donnent la conclusion.</td></tr>
+          <tr><th scope="row">3. Rédiger <small>Claude, skill, serveur MCP</small></th><td>Un skill impose un rapport en six sections ; un serveur MCP en lecture seule donne accès à la base.</td><td class="ai">Rédige le rapport, sous des règles strictes : aucun chiffre inventé, aucune adresse. Je vérifie chaque version en SQL.</td></tr>
+          <tr><th scope="row">4. Automatiser <small>n8n, Python</small></th><td>Chaque lundi à 7&nbsp;h, n8n relance le pipeline et écrit un journal d'exécution.</td><td class="ai">Aucun : le workflow tourne sans IA.</td></tr>
+        </tbody>
+      </table>
+      <p class="github"><a href="https://github.com/zomloa/permis-quebec">Code et pipeline sur GitHub</a></p>
     </article>
 
     <aside class="civic">
-      <div>
-        <h3>Emplois proches Québec</h3>
-        <p>Une page citoyenne gratuite qui rassemble chaque matin des offres d'emploi à Québec, avec la distance depuis votre quartier et l'itinéraire. Collecte, géolocalisation et mise à jour automatisées avec l'IA.</p>
-      </div>
-      <a class="btn" href="emplois/">Ouvrir la page</a>
+      <h3>À côté : Emplois proches Québec</h3>
+      <p>Une page gratuite qui rassemble chaque matin des offres d'emploi à Québec, avec la distance depuis votre quartier et l'itinéraire. Collecte, géolocalisation et mise à jour automatisées avec l'IA. <a href="emplois/">Ouvrir la page</a></p>
     </aside>
   </section>
 
-  <section id="parcours" class="band">
+  <section id="parcours">
     <h2>Parcours</h2>
     <div class="cv">
       <div>
-        <div class="cv-head"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><h3>Expérience</h3></div>
-        <ol class="timeline">
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+        <h3>Expérience</h3>
+        <ol class="entries">
+          <li>
+            <span class="when">2026 – aujourd'hui</span>
             <div>
-              <span class="when">2026 – aujourd'hui</span>
               <h4>Préposé au service à la clientèle</h4>
               <p class="where">Couche-Tard, Québec</p>
               <ul>
-                <li>Accueil et service d'une clientèle variée, y compris aux heures de pointe</li>
-                <li>Transactions à la caisse avec exactitude et respect des procédures, dont la vérification de l'âge</li>
-                <li>Réception de la marchandise, mise en tablette et propreté du magasin</li>
+                <li>Service d'une clientèle variée, y compris aux heures de pointe</li>
+                <li>Transactions à la caisse selon les procédures, dont la vérification de l'âge</li>
               </ul>
             </div>
           </li>
-          <li class="step key">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span>
+          <li>
+            <span class="when">2016 – 2026</span>
             <div>
-              <span class="when">Janv. 2016 – oct. 2026</span>
               <h4>Administrateur du logiciel SIGES et agent de saisie de données</h4>
-              <p class="where">Université de Dschang, Cameroun · système de gestion des notes (PHP/MySQL)</p>
+              <p class="where">Université de Dschang, Cameroun · gestion des notes (PHP/MySQL)</p>
               <ul>
-                <li>Inscriptions et notes d'environ 1 800 étudiants (MySQL, HeidiSQL, Bitvise SSH)</li>
-                <li>Indicateurs de pilotage pour la direction : effectifs par année, sexe, âge, région et pays d'origine, part des étudiants étrangers, taux de validation</li>
-                <li>Vérification de l'exactitude des données (erreurs, doublons) et correction des anomalies avant la publication des résultats</li>
-                <li>Dix ans de saisie de données (notes, inscriptions, dossiers) dans le respect de la confidentialité</li>
+                <li>Inscriptions et notes d'environ 1&nbsp;800 étudiants, pendant dix ans (MySQL, HeidiSQL, Bitvise SSH)</li>
+                <li>Indicateurs pour la direction : effectifs par année, sexe, âge, région et pays d'origine, taux de validation</li>
+                <li>Contrôle des données (erreurs, doublons) et correction avant la publication des résultats</li>
                 <li>Listes de passage en classe supérieure et classement des meilleurs étudiants</li>
-                <li>Mise en place d'une plateforme d'enseignement en ligne pour une faculté</li>
-                <li>Membre des équipes de développement d'un système de gestion des concours et d'un système de distribution d'ordinateurs aux étudiants</li>
-                <li>Maintenance informatique et soutien technique aux cours et soutenances en visioconférence</li>
+                <li>Comptes, droits d'accès, mises à jour et sauvegardes du système</li>
+                <li>Participation au développement d'un système de gestion des concours</li>
               </ul>
             </div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/></svg></span>
-            <div>
-              <span class="when">Févr. – avr. 2023</span>
-              <h4>Formateur en HTML5 et CSS3</h4>
-              <p class="where">Cameroon Debate Association, Dschang</p>
-            </div>
+          <li>
+            <span class="when">2023</span>
+            <div><h4>Formateur en HTML5 et CSS3</h4><p class="where">Cameroon Debate Association, Dschang</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-            <div>
-              <span class="when">2014 – 2015</span>
-              <h4>Enseignant d'informatique (suppléant)</h4>
-              <p class="where">Lycée de Kassap, Bayangam</p>
-            </div>
+          <li>
+            <span class="when">2014 – 2015</span>
+            <div><h4>Enseignant d'informatique (suppléant)</h4><p class="where">Lycée de Kassap, Bayangam</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></span>
-            <div>
-              <span class="when">Avr. – juin 2014</span>
-              <h4>Stagiaire</h4>
-              <p class="where">Cameroon Telecommunications, Yaoundé</p>
-            </div>
+          <li>
+            <span class="when">2014</span>
+            <div><h4>Stagiaire</h4><p class="where">Cameroon Telecommunications, Yaoundé</p></div>
           </li>
         </ol>
       </div>
       <div>
-        <div class="cv-head"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><h3>Formation et certifications</h3></div>
-        <ol class="timeline">
-          <li class="step key">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></span>
-            <div>
-              <span class="when">Octobre 2026</span>
-              <h4>Certifications Claude Academy</h4>
-              <p class="where">Anthropic</p>
-              <p>Claude 101 ; Introduction to Claude Cowork</p>
-            </div>
+        <h3>Formation</h3>
+        <ol class="entries">
+          <li>
+            <span class="when">2026</span>
+            <div><h4>Certifications Claude Academy</h4><p class="where">Anthropic</p><p>Claude 101 ; Introduction to Claude Cowork</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></span>
-            <div>
-              <span class="when">2026 (en cours)</span>
-              <h4>Formation en méthodes agiles</h4>
-              <p class="where">Udemy</p>
-            </div>
+          <li>
+            <span class="when">2026 (en cours)</span>
+            <div><h4>Formation en méthodes agiles</h4><p class="where">Udemy</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-            <div>
-              <span class="when">Juillet 2026</span>
-              <h4>Équivalence reconnue</h4>
-              <p class="where">Évaluation comparative du ministère de l'Immigration, de la Francisation et de l'Intégration (MIFI)</p>
-              <p>Équivalent d’un baccalauréat en informatique</p>
-            </div>
+          <li>
+            <span class="when">2026</span>
+            <div><h4>Évaluation comparative des études</h4><p class="where">MIFI, Québec</p><p>Équivalent d'un baccalauréat en informatique</p></div>
           </li>
-          <li class="step key">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg></span>
-            <div>
-              <span class="when">2024</span>
-              <h4>Licence professionnelle en science des données</h4>
-              <p class="where">ESLSCA, Rabat (Maroc)</p>
-              <p>Science des données pour la gestion des informations des entreprises</p>
-            </div>
+          <li>
+            <span class="when">2024</span>
+            <div><h4>Licence professionnelle en science des données</h4><p class="where">ESLSCA, Rabat (Maroc)</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-            <div>
-              <span class="when">2015</span>
-              <h4>Ingénieur des travaux en informatique</h4>
-              <p class="where">IUT Fotso Victor, Bandjoun</p>
-              <p>Conception et développement d'applications Internet et réseaux</p>
-            </div>
+          <li>
+            <span class="when">2015</span>
+            <div><h4>Ingénieur des travaux en informatique</h4><p class="where">IUT Fotso Victor, Bandjoun</p><p>Applications Internet et réseaux</p></div>
           </li>
-          <li class="step">
-            <span class="node"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
-            <div>
-              <span class="when">2014</span>
-              <h4>DUT en informatique</h4>
-              <p class="where">IUT Fotso Victor, Bandjoun</p>
-              <p>Informatique, services et réseaux</p>
-            </div>
+          <li>
+            <span class="when">2014</span>
+            <div><h4>DUT en informatique</h4><p class="where">IUT Fotso Victor, Bandjoun</p></div>
           </li>
         </ol>
       </div>
@@ -570,71 +395,51 @@
 
   <section id="competences">
     <h2>Compétences</h2>
-    <div class="skills">
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Langages</h3></div>
-        <ul class="chips"><li>Python</li><li>pandas</li><li>SQL</li></ul>
-      </article>
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg></span><h3>Visualisation</h3></div>
-        <ul class="chips"><li>Power BI</li><li>DAX</li><li>Excel</li><li>Google Sheets</li></ul>
-      </article>
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span><h3>Bases de données et outils</h3></div>
-        <ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>SQLite</li><li>HeidiSQL</li><li>Bitvise SSH</li><li>Jupyter</li><li>Git et GitHub</li><li>n8n</li><li>Microsoft Teams</li></ul>
-      </article>
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span><h3>Analyse</h3></div>
-        <ul class="chips"><li>Nettoyage des données</li><li>Analyse exploratoire</li><li>Indicateurs (KPI)</li><li>Tests statistiques</li><li>Qualité des données</li><li>Saisie rapide et précise</li><li>Confidentialité</li></ul>
-      </article>
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4"/><path d="M21 5h-4"/></svg></span><h3>Intelligence artificielle</h3></div>
-        <ul class="chips"><li>Claude</li><li>Copilot</li><li>ChatGPT</li><li>Rédaction de requêtes (prompts)</li><li>Claude Skills</li><li>Serveur MCP</li><li>Exploration des données</li><li>Code Python et SQL</li><li>Automatisation</li><li>Collecte de données web</li><li>Géolocalisation</li><li>Rédaction de rapports</li><li>Vérification des résultats</li></ul>
-      </article>
-      <article class="skill">
-        <div class="top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></span><h3>Langue, service et certifications</h3></div>
-        <ul class="chips"><li>Français</li><li>Service à la clientèle</li><li>Travail sous pression</li><li>Méthodes agiles (en cours)</li><li>Claude 101 (Anthropic)</li><li>Claude Cowork (Anthropic)</li><li>Équivalence MIFI</li></ul>
-      </article>
-    </div>
+    <dl class="skills">
+      <div><dt>Analyse</dt><dd>Python (pandas), SQL, nettoyage et qualité des données, analyse exploratoire, indicateurs</dd></div>
+      <div><dt>Visualisation</dt><dd>Power BI, DAX, Excel (intermédiaire), Google Sheets</dd></div>
+      <div><dt>Bases de données</dt><dd>SQLite, MySQL, PostgreSQL</dd></div>
+      <div><dt>IA</dt><dd>Claude (skills, serveurs MCP), Copilot, ChatGPT ; vérification systématique des résultats</dd></div>
+      <div><dt>Outils</dt><dd>Jupyter, Git et GitHub, n8n, HeidiSQL, Bitvise SSH</dd></div>
+      <div><dt>Langue</dt><dd>Français</dd></div>
+    </dl>
   </section>
 
   <section id="contact" class="contact">
-    <h2>Je cherche un poste d'analyste de données junior à Québec.</h2>
-    <p>Vous avez une question sur un projet ou une offre à me proposer ? Écrivez-moi, je réponds rapidement.</p>
-    <div class="actions">
-      <a class="btn primary" href="mailto:mvondodave@gmail.com">mvondodave@gmail.com</a>
-      <a class="btn" href="assets/CV_David_Mvondo_Medjo.pdf" download>Télécharger mon CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/david-mvondo-medjo-403713239/">LinkedIn</a>
-      <a class="btn" href="https://github.com/zomloa">GitHub</a>
+    <h2>Je cherche un poste d'analyste de données junior à Québec</h2>
+    <p>Une question sur un projet, ou un poste à proposer ? Écrivez-moi.</p>
+    <a class="mail" href="mailto:mvondodave@gmail.com">mvondodave@gmail.com</a>
+    <div class="links">
+      <a href="assets/CV_David_Mvondo_Medjo.pdf" download>Télécharger le CV</a>
+      <a href="https://www.linkedin.com/in/david-mvondo-medjo-403713239/">LinkedIn</a>
+      <a href="https://github.com/zomloa">GitHub</a>
     </div>
   </section>
 
 </main>
 <footer>
-  <div class="wrap">© 2026 David Mvondo Medjo, Québec. Projets et code disponibles sur <a href="https://github.com/zomloa">GitHub</a>.</div>
+  <div class="wrap">© 2026 David Mvondo Medjo, Québec.</div>
 </footer>
 <dialog class="lightbox" id="lightbox" aria-label="Image agrandie">
   <div class="bar-top"><strong id="lightbox-title"></strong><button type="button" id="lightbox-close">Fermer</button></div>
   <img id="lightbox-img" src="" alt="">
 </dialog>
 <script>
-  (function(){ var t=document.getElementById('topbar'); function f(){ t.classList.toggle('scrolled', window.scrollY>8); } window.addEventListener('scroll', f, {passive:true}); f(); })();
-
   (function () {
     var box = document.getElementById('lightbox');
     if (!box || typeof box.showModal !== 'function') return;
     var img = document.getElementById('lightbox-img');
     var title = document.getElementById('lightbox-title');
+    var last = null;
     document.querySelectorAll('.thumb').forEach(function (t) {
       t.addEventListener('click', function () {
+        last = t;
         img.src = t.dataset.src;
         img.alt = t.querySelector('img').alt;
         title.textContent = t.dataset.title;
         box.showModal();
       });
     });
-    var last = null;
-    document.querySelectorAll('.thumb').forEach(function (t) { t.addEventListener('click', function () { last = t; }, true); });
     box.addEventListener('close', function () { img.removeAttribute('src'); if (last) last.focus(); });
     document.getElementById('lightbox-close').addEventListener('click', function () { box.close(); });
     box.addEventListener('click', function (e) { if (e.target === box) box.close(); });
